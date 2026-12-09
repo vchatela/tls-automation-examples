@@ -6,7 +6,7 @@ networks:
 services:
   ejbca-database:
     container_name: ejbca-database
-    image: "library/mariadb:latest"
+    image: "library/mariadb:13.1.2@sha256:396c449ce655b679f6abca2ecbcf7c2dfe1df233b3f22d83f2db17d5fcd1006c"
     networks:
       - application-bridge
     environment:
@@ -19,7 +19,7 @@ services:
   ejbca-node1:
     hostname: ejbca-node1
     container_name: ejbca
-    image: keyfactor/ejbca-ce:latest
+    image: keyfactor/ejbca-ce:9.6.3@sha256:ef574ed81c1e2bb335902f1097b09f9408fe32f2c3abbccfe80999d1c9b50164
     depends_on:
       - ejbca-database
     networks:

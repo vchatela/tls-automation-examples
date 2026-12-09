@@ -2,7 +2,8 @@
 
 set -euo pipefail
 
-# Configurable vcert version
+# Configurable vcert version (the release publishes no checksums file to verify against)
+# renovate: datasource=github-releases depName=Venafi/vcert
 VCERT_VERSION="5.9.0"
 VCERT_BIN="/usr/local/bin/vcert"
 

@@ -9,14 +9,21 @@ helm repo update
 # Create vault namespace
 kubectl create namespace vault --dry-run=client -o yaml | kubectl apply -f -
 
-# Install Vault with development mode and agent injector enabled
+# Install Vault with development mode and agent injector enabled.
+# The chart and every image are pinned (chart version + image digests) because of
+# HashiCorp security bulletin HCSEC-2026-64 (CI compromise, 2026-12-05): keep these
+# exact versions, all published before 2026-12-04, until HashiCorp confirms its
+# credential rotation is complete.
 helm install vault hashicorp/vault \
+  --version 0.35.0 \
   --namespace vault \
   --set "server.dev.enabled=true" \
   --set "server.dev.devRootToken=root-token" \
+  --set "server.image.tag=2.2.2@sha256:dfa48c2fa2b0099ccb47681ec5c4804bf5aec9d6879ecfee07ad4b92a5427ad6" \
   --set "injector.enabled=true" \
+  --set "injector.image.tag=1.8.0@sha256:9a8b5abfc04052a754c37c138bfda9ae6d8de0117c07e902be1ac083fc58f9b6" \
   --set "injector.agentImage.repository=hashicorp/vault" \
-  --set "injector.agentImage.tag=1.20.1" \
+  --set "injector.agentImage.tag=1.20.1@sha256:50e1ecbe385742293c4a7e18c90f55d4dcc39724a05c6ab35933305fe7622cf3" \
   --set "csi.enabled=false"
 
 echo "✅ Vault installation initiated"

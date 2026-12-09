@@ -7,3 +7,18 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+  # Kubernetes manifests: the docker ecosystem updates `image:` tag + digest in YAML files.
+  - package-ecosystem: "docker"
+    directories:
+      - "/cert-manager-k8s"
+      - "/vault-agent-injector"
+    cooldown:
+      default-days: 2
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    ignore:
+      # HCSEC-2026-64 FREEZE (added 2026-12-09): HashiCorp's CI was compromised on
+      # 2026-12-05. Keep HashiCorp images at their pre-2026-12-04 pins; lift this
+      # once HashiCorp confirms its credential rotation is complete.
+      - dependency-name: "hashicorp/*"
